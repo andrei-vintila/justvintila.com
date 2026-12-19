@@ -103,8 +103,8 @@ export const projects: Project[] = [
     name: "Tihna Studio",
     meta: "tihnastudio.com ↗",
     description:
-      "My independent app studio — where small, careful ideas come to life for iPhone and iPad. Tihnă is Romanian for a quiet, unhurried kind of calm; apps published here, including Origami Folds and Period Ahead, are built to respect your time and your privacy.",
-    stack: ["iOS & iPadOS", "Cloudflare", "Indie Studio"],
+      "My independent app studio — where small, careful app ideas come to life. Tihnă is Romanian for a quiet, unhurried kind of calm; apps published here, including Origami Folds and Period Ahead, are built to respect your time and your privacy.",
+    stack: ["Mobile Apps", "Cloudflare", "Indie Studio"],
     url: "https://tihnastudio.com",
   },
   {
