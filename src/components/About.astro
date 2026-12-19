@@ -8,6 +8,16 @@ import { profile } from "../data/content";
   <div class="about__body">
     {profile.bio.map((p) => <p>{p}</p>)}
   </div>
+  <a class="about__studio" href={profile.studio.url} target="_blank" rel="noreferrer">
+    <div class="about__studio-top mono">
+      <span class="about__studio-dot" aria-hidden="true" />
+      <span>{profile.studio.name}</span>
+      <span class="about__studio-link dim">{profile.studio.displayUrl} ↗</span>
+    </div>
+    <p class="about__studio-desc">
+      The independent studio where my app ideas come to life — small, careful apps for iPhone and iPad that respect your time and your privacy.
+    </p>
+  </a>
 </section>
 
 <style>
@@ -28,6 +38,48 @@ import { profile } from "../data/content";
   }
   .about__body p:last-child {
     margin-bottom: 0;
+    color: var(--fg-dim);
+  }
+  .about__studio {
+    display: block;
+    margin-top: 32px;
+    max-width: 62ch;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--fg);
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .about__studio:hover {
+    border-color: var(--accent-dim);
+    background: #171a15;
+    transform: translateY(-2px);
+  }
+  .about__studio-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .about__studio-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .about__studio-link {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+  .about__studio-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
     color: var(--fg-dim);
   }
 </style>

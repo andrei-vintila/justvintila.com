@@ -8,6 +8,7 @@ const liveData = new Map<string, Live>();
 
 await Promise.all(
   projects.map(async (p) => {
+    if (!p.repo) return;
     try {
       const res = await fetch(`https://api.github.com/repos/${profile.githubUser}/${p.repo}`, {
         headers: {
@@ -42,13 +43,14 @@ const fmtDate = (iso: string) => {
   <div class="builds__grid">
     {
       projects.map((p) => {
-        const live = liveData.get(p.repo);
+        const live = p.repo ? liveData.get(p.repo) : undefined;
+        const meta = p.meta ?? (live ? fmtDate(live.pushedAt) : "");
         return (
           <a class="pcard" href={p.url} target="_blank" rel="noreferrer">
             <div class="pcard__top mono">
               <span class="pcard__dot" aria-hidden="true" />
               <span class="pcard__name">{p.name}</span>
-              {live && <span class="pcard__stars dim">{fmtDate(live.pushedAt)}</span>}
+              {meta && <span class="pcard__stars dim">{meta}</span>}
             </div>
             <p class="pcard__desc">{p.description}</p>
             {p.highlight && <p class="pcard__highlight mono">// {p.highlight}</p>}

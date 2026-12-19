@@ -6,6 +6,11 @@ export const profile = {
   github: "https://github.com/andrei-vintila",
   githubUser: "andrei-vintila",
   linkedin: "https://ro.linkedin.com/in/andreivintila88",
+  studio: {
+    name: "Tihna Studio",
+    url: "https://tihnastudio.com",
+    displayUrl: "tihnastudio.com",
+  },
   tagline: "Helping customers automate their enterprises.",
   bio: [
     "At UiPath I look after the shared developer experience across our automation products: Maestro BPMN, RPA, Apps and API workflows. On Maestro I'm involved in our BPMN engine implementation, which is used for all Maestro runtimes. I'm also leading the work to bring Studio Desktop to Mac, the first time our core authoring tool will run outside Windows.",
@@ -84,15 +89,24 @@ export const experience: Experience[] = [
 ];
 
 export type Project = {
-  repo: string;
+  repo?: string;
   name: string;
   description: string;
   stack: string[];
   url: string;
+  meta?: string;
   highlight?: string;
 };
 
 export const projects: Project[] = [
+  {
+    name: "Tihna Studio",
+    meta: "tihnastudio.com ↗",
+    description:
+      "My independent app studio — where small, careful ideas come to life for iPhone and iPad. Tihnă is Romanian for a quiet, unhurried kind of calm; apps published here, including Origami Folds and Period Ahead, are built to respect your time and your privacy.",
+    stack: ["iOS & iPadOS", "Cloudflare", "Indie Studio"],
+    url: "https://tihnastudio.com",
+  },
   {
     repo: "avemguvern.ro",
     name: "avemguvern.ro",
